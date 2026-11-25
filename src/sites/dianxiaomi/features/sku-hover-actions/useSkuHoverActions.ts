@@ -4,6 +4,7 @@ import { useAnchorPosition } from '@/hooks/useAnchorPosition';
 import { useDomHoverTracker } from '@/hooks/useDomHoverTracker';
 import { useExtensionStorage } from '@/hooks/useExtensionStorage';
 import { copyTextToClipboard } from '@/lib/clipboard';
+import { searchInAllOrders } from '../../actions/order-search-action';
 import { parseOrderSkuElement } from '../../parsers/order-sku-parser';
 import { DIANXIAOMI_SELECTORS } from '../../selectors';
 import type { DianxiaomiOrderSkuItem } from '../../types';
@@ -71,6 +72,14 @@ export function useSkuHoverActions() {
     }, 1600);
   }, [targetProductSku]);
 
+  const searchAllOrders = useCallback(async () => {
+    dismiss();
+    await searchInAllOrders({
+      field: '平台SKU',
+      keyword: targetProductSku,
+    });
+  }, [dismiss, targetProductSku]);
+
   const isVisible = Boolean(
     enabled && activeElement && skuItem && position?.inViewport,
   );
@@ -83,6 +92,7 @@ export function useSkuHoverActions() {
     panelBindProps,
     copyState,
     copyProductSku,
+    searchAllOrders,
     dismiss,
   };
 }

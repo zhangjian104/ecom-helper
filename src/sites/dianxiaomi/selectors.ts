@@ -7,6 +7,10 @@ export const DIANXIAOMI_URLS = {
     'https://www.dianxiaomi.com/web/order/allocated/out?go=m10302',
 } as const;
 
+export const DIANXIAOMI_PATHS = {
+  ALL_ORDERS: '/web/order/all',
+} as const;
+
 export const DIANXIAOMI_SELECTORS = {
   /** 单个商品条目容器（一单多品时，同一单元格内包含多个 .order-sku） */
   ORDER_SKU_ITEM: '.order-sku',
@@ -32,4 +36,18 @@ export const DIANXIAOMI_SELECTORS = {
   ORDER_HEADER_ROW: 'tr.first-level-row',
   /** 登录态密码框特征 */
   LOGIN_PASSWORD_INPUT: 'input[type="password"]',
+  /** 左侧菜单「全部订单」路由链接 */
+  SIDEBAR_ALL_ORDERS_LINK: '.in-sidebar a.orderAll',
+  /** 顶部搜索区表单容器（SPA 路由切换时该节点会被重建替换） */
+  SEARCH_SECTION_FORM: '.search-section form',
+  /** 筛选/搜索模式切换按钮项 */
+  SEARCH_MODE_ITEM: '.switch-search-mode--item',
+  /** 搜索类型表单项 label */
+  SEARCH_TYPE_LABEL: 'label[for="searchForm_searchType"]',
+  /** 标签组单选项 */
+  TAG_GROUP_ITEM: '.d-tag-group-item',
+  /** 订单搜索主输入框 */
+  ORDER_SEARCH_INPUT: '#orderSearchInput',
+  /** 搜索提交按钮 */
+  SEARCH_SUBMIT_BUTTON: '.search-section button[type="submit"]',
 } as const;

@@ -31,3 +31,17 @@ export interface DianxiaomiPageMetrics {
   skuCount: number;
   isLoginView: boolean;
 }
+
+export type DianxiaomiOrderSearchField =
+  | '订单号'
+  | '包裹号'
+  | '跟踪号'
+  | '平台SKU'
+  | '商品SKU';
+
+export interface DianxiaomiOrderSearchQuery {
+  /** 搜索维度标签文案 */
+  field: DianxiaomiOrderSearchField;
+  /** 搜索关键词 */
+  keyword: string;
+}

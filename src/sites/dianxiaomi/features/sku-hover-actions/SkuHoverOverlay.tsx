@@ -1,4 +1,4 @@
-import { AlertCircle, Check, Copy } from 'lucide-react';
+import { AlertCircle, Check, Copy, Search } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -17,6 +17,7 @@ export function SkuHoverOverlay() {
     panelBindProps,
     copyState,
     copyProductSku,
+    searchAllOrders,
   } = useSkuHoverActions();
 
   if (!isVisible || !position) {
@@ -44,30 +45,44 @@ export function SkuHoverOverlay() {
       onPointerLeave={panelBindProps.onPointerLeave}
     >
       <Card className="gap-1.5 rounded-lg border-amber-200/90 bg-background/98 p-2 shadow-md backdrop-blur-xs transition-shadow hover:shadow-lg">
-        <Button
-          size="sm"
-          variant={isCopied ? 'secondary' : isFailed ? 'destructive' : 'default'}
-          disabled={!targetProductSku}
-          className="h-8 gap-1.5 px-3 text-xs font-medium"
-          onClick={() => void copyProductSku()}
-        >
-          {isCopied ? (
-            <>
-              <Check className="size-3.5 text-emerald-600" />
-              <span>已复制</span>
-            </>
-          ) : isFailed ? (
-            <>
-              <AlertCircle className="size-3.5" />
-              <span>复制失败</span>
-            </>
-          ) : (
-            <>
-              <Copy className="size-3.5 text-amber-400" />
-              <span>复制 SKU</span>
-            </>
-          )}
-        </Button>
+        <div className="flex flex-col gap-1.5">
+          <Button
+            size="sm"
+            variant={isCopied ? 'secondary' : isFailed ? 'destructive' : 'default'}
+            disabled={!targetProductSku}
+            className="h-8 w-full gap-1.5 px-3 text-xs font-medium"
+            onClick={() => void copyProductSku()}
+          >
+            {isCopied ? (
+              <>
+                <Check className="size-3.5 text-emerald-600" />
+                <span>已复制</span>
+              </>
+            ) : isFailed ? (
+              <>
+                <AlertCircle className="size-3.5" />
+                <span>复制失败</span>
+              </>
+            ) : (
+              <>
+                <Copy className="size-3.5 text-amber-400" />
+                <span>复制 SKU</span>
+              </>
+            )}
+          </Button>
+
+          <Button
+            size="sm"
+            variant="outline"
+            disabled={!targetProductSku}
+            className="h-8 w-full gap-1.5 px-3 text-xs font-medium"
+            onClick={() => void searchAllOrders()}
+          >
+            <Search className="size-3.5 text-amber-600" />
+            <span>查询全部</span>
+          </Button>
+        </div>
+
         {targetProductSku && (
           <div
             className="max-w-[108px] truncate text-center font-mono text-[10px] text-muted-foreground"
