@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "XiongEcomHelper",
+    "description": "Extension English name"
+  },
+  "extDescription": {
+    "message": "XiongEcomHelper (熊大电商助手) — Smart E-commerce Order & Product Helper for Dianxiaomi and Cross-border Platforms",
+    "description": "Extension English description"
+  }
+}

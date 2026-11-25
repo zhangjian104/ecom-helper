@@ -1,0 +1,33 @@
+// 店小秘领域数据模型定义
+
+export interface DianxiaomiOrderSkuItem {
+  /** 店小秘包裹号（如 XM2J44D010877） */
+  packageCode: string;
+  /** 所属店铺标识（如 Temu：Komono Box） */
+  shopName: string;
+  /** 商品展示编号（如 557123263141） */
+  productCode: string;
+  /** 购买数量 */
+  quantity: number;
+  /** 单价文本（如 CNY 0.00） */
+  priceText: string;
+  /** 平台 SKUID */
+  skuId: string;
+  /** 平台 productSkuId */
+  productSkuId: string;
+  /** 规格变体（Variants） */
+  variants: string;
+  /** 发货仓库（Warehouse） */
+  warehouse: string;
+  /** 商品图片 URL */
+  imageUrl: string;
+  /** 是否处于商品未配对状态 */
+  isUnpaired: boolean;
+}
+
+export interface DianxiaomiPageMetrics {
+  url: string;
+  routeLabel: string;
+  skuCount: number;
+  isLoginView: boolean;
+}

@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "熊大电商助手",
+    "description": "插件中文名称"
+  },
+  "extDescription": {
+    "message": "熊大电商助手 (XiongEcomHelper) — 面向店小秘与跨境电商平台的订单与选品效率助手",
+    "description": "插件中文描述"
+  }
+}

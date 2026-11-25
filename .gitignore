@@ -1,0 +1,16 @@
+# 依赖与构建产物
+node_modules/
+.output/
+.wxt/
+dist/
+
+# 本地环境与受控浏览器缓存
+.env
+.env.*
+!.env.example
+.chrome-profile/
+
+# 系统与编辑器文件
+.DS_Store
+*.log
+*.tsbuildinfo
