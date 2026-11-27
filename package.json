@@ -2,7 +2,7 @@
   "name": "xiong-ecom-helper",
   "title": "熊大电商助手 (XiongEcomHelper)",
   "description": "熊大电商助手 (XiongEcomHelper) — 跨境电商与店小秘高效助手浏览器插件",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "scripts": {

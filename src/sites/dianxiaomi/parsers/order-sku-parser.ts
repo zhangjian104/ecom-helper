@@ -1,4 +1,4 @@
-import { DIANXIAOMI_SELECTORS } from '../selectors';
+import { DIANXIAOMI_ATTRS, DIANXIAOMI_SELECTORS } from '../selectors';
 import type { DianxiaomiOrderSkuItem, DianxiaomiPageMetrics } from '../types';
 
 /**
@@ -14,20 +14,28 @@ function extractAttrValue(lines: string[], label: string): string {
 }
 
 /**
- * 向上查找所属订单的包裹头行（tr.first-level-row），提取包裹号与店铺名
+ * 向上查找所属订单的数据行与包裹头行（tr.first-level-row），提取内部 packageId、包裹号与店铺名
  */
 function parseOrderHeaderFromRow(
   skuEl: HTMLElement,
-): Pick<DianxiaomiOrderSkuItem, 'packageCode' | 'shopName'> {
+): Pick<DianxiaomiOrderSkuItem, 'packageId' | 'packageCode' | 'shopName'> {
   const currentRow = skuEl.closest(DIANXIAOMI_SELECTORS.TABLE_ROW);
+  const rawRowId = currentRow?.getAttribute(DIANXIAOMI_ATTRS.ROW_ID)?.trim() ?? '';
+  let packageId = rawRowId.replace(/_header$/, '');
   let cursor = currentRow?.previousElementSibling ?? null;
 
   while (cursor) {
     if (cursor.matches(DIANXIAOMI_SELECTORS.ORDER_HEADER_ROW)) {
+      if (!packageId) {
+        const headerRowId =
+          cursor.getAttribute(DIANXIAOMI_ATTRS.ROW_ID)?.trim() ?? '';
+        packageId = headerRowId.replace(/_header$/, '');
+      }
       const rawText = cursor.textContent?.replace(/\s+/g, ' ').trim() ?? '';
       const pkgMatch = rawText.match(/\b(XM[A-Z0-9]+)\b/);
       const shopMatch = rawText.match(/「([^」]+)」/);
       return {
+        packageId,
         packageCode: pkgMatch?.[1] ?? '',
         shopName: shopMatch?.[1] ?? '',
       };
@@ -35,7 +43,7 @@ function parseOrderHeaderFromRow(
     cursor = cursor.previousElementSibling;
   }
 
-  return { packageCode: '', shopName: '' };
+  return { packageId, packageCode: '', shopName: '' };
 }
 
 /**
@@ -64,9 +72,10 @@ export function parseOrderSkuElement(
     .map((child) => child.textContent?.replace(/\s+/g, ' ').trim() ?? '')
     .filter(Boolean);
 
-  const { packageCode, shopName } = parseOrderHeaderFromRow(skuEl);
+  const { packageId, packageCode, shopName } = parseOrderHeaderFromRow(skuEl);
 
   return {
+    packageId,
     packageCode,
     shopName,
     productCode: nameEl?.textContent?.trim() ?? '',

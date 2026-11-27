@@ -11,6 +11,29 @@ export const DIANXIAOMI_PATHS = {
   ALL_ORDERS: '/web/order/all',
 } as const;
 
+export const DIANXIAOMI_API_PATHS = {
+  /** 查询包裹及订单商品明细 */
+  PACKAGE_DETAIL: '/api/package/detail.json',
+  /** 查询仓库库存清单列表 */
+  WAREHOUSE_PRODUCT_LIST: '/api/warehouseProduct/pageList.json',
+  /** 订单配对弹窗查询商品管理档案列表 */
+  COMMODITY_ORDER_PRODUCT_LIST:
+    '/api/dxmCommodityProduct/getProductsOrderPageList.json',
+  /** 获取创建单个商品初始化元数据（预分配商品编码与仓库列表） */
+  OPEN_ADD_COMMODITY_MODAL: '/api/dxmCommodityProduct/openAddModal.json',
+  /** 保存创建单个商品 SKU */
+  ADD_COMMODITY_PRODUCT: '/api/dxmCommodityProduct/addCommodityProduct.json',
+  /** 从网络图片 URL 下载上传商品相册图 */
+  UPLOAD_PIC_FROM_NET: '/api/dxmProductAlbum/toUploadPicFromNet.json',
+  /** 建立订单产品与仓库商品 SKU 的配对关系 */
+  ADD_PRODUCT_RELATION: '/api/dxmCommodityProduct/addProductRealition.json',
+} as const;
+
+export const DIANXIAOMI_ATTRS = {
+  /** vxe-table 数据行挂载的内部包裹 ID 属性名 */
+  ROW_ID: 'rowid',
+} as const;
+
 export const DIANXIAOMI_SELECTORS = {
   /** 单个商品条目容器（一单多品时，同一单元格内包含多个 .order-sku） */
   ORDER_SKU_ITEM: '.order-sku',

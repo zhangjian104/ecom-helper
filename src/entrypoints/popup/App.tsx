@@ -36,6 +36,7 @@ export default function App() {
     'xiong_floating_enabled',
   );
   const [activeUrl, setActiveUrl] = useState<string>('');
+  const version = browser.runtime.getManifest().version;
 
   useEffect(() => {
     browser.tabs.query({ active: true, currentWindow: true }).then((tabs) => {
@@ -70,7 +71,7 @@ export default function App() {
                 熊大电商助手
               </h1>
               <Badge variant="amber" className="px-1.5 py-0 text-[10px]">
-                v0.1.0
+                v{version}
               </Badge>
             </div>
             <p className="text-[11px] text-muted-foreground">

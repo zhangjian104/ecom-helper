@@ -1,8 +1,32 @@
-import { AlertCircle, Check, Copy, Search } from 'lucide-react';
+import {
+  AlertCircle,
+  Check,
+  Copy,
+  Loader2,
+  PackagePlus,
+  Search,
+} from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
+import { cn } from '@/lib/utils';
+import type { DianxiaomiInventoryPairStep } from '../../types';
 import { useSkuHoverActions } from './useSkuHoverActions';
+
+function getPairStepLabel(step: DianxiaomiInventoryPairStep): string {
+  switch (step) {
+    case 'checking':
+      return '查库存中...';
+    case 'creating':
+      return '建仓传图...';
+    case 'pairing':
+      return '配对SKU...';
+    case 'error':
+      return '配对失败';
+    default:
+      return '建仓配对';
+  }
+}
 
 /**
  * 店小秘商品 Item 左侧单例悬浮操作容器
@@ -13,14 +37,17 @@ export function SkuHoverOverlay() {
   const {
     isVisible,
     position,
+    skuItem,
     targetProductSku,
     panelBindProps,
     copyState,
+    pairFeedback,
     copyProductSku,
     searchAllOrders,
+    createInventoryAndPair,
   } = useSkuHoverActions();
 
-  if (!isVisible || !position) {
+  if (!isVisible || !position || !skuItem) {
     return null;
   }
 
@@ -29,6 +56,18 @@ export function SkuHoverOverlay() {
   const topPx = Math.round(position.anchorTop + 4);
   const isCopied = copyState === 'copied';
   const isFailed = copyState === 'failed';
+
+  const pairStep = pairFeedback.step;
+  const isPairingBusy =
+    pairStep === 'checking' ||
+    pairStep === 'creating' ||
+    pairStep === 'pairing';
+  const isPairError = pairStep === 'error';
+  // 仅在商品处于未配对状态（或当前正在建仓配对中 / 失败待重试）时展示，已建仓配对则隐藏按钮
+  const showPairButton =
+    Boolean(targetProductSku && skuItem.packageId) &&
+    pairStep !== 'paired' &&
+    (skuItem.isUnpaired || isPairingBusy || isPairError);
 
   return (
     <div
@@ -81,11 +120,39 @@ export function SkuHoverOverlay() {
             <Search className="size-3.5 text-amber-600" />
             <span>查询全部</span>
           </Button>
+
+          {showPairButton && (
+            <Button
+              size="sm"
+              variant={isPairError ? 'destructive' : 'outline'}
+              disabled={isPairingBusy}
+              title={
+                isPairError
+                  ? pairFeedback.message
+                  : `未配对商品：一键检查库存、以原规格「${skuItem.variants || targetProductSku}」建仓传图并永久配对`
+              }
+              className={cn(
+                'h-8 w-full gap-1.5 px-3 text-xs font-medium',
+                !isPairError &&
+                  'border-amber-400 bg-amber-500/10 text-amber-950 hover:bg-amber-500/20',
+              )}
+              onClick={() => void createInventoryAndPair()}
+            >
+              {isPairingBusy ? (
+                <Loader2 className="size-3.5 animate-spin text-amber-600" />
+              ) : isPairError ? (
+                <AlertCircle className="size-3.5" />
+              ) : (
+                <PackagePlus className="size-3.5 text-amber-600" />
+              )}
+              <span>{getPairStepLabel(pairStep)}</span>
+            </Button>
+          )}
         </div>
 
         {targetProductSku && (
           <div
-            className="max-w-[108px] truncate text-center font-mono text-[10px] text-muted-foreground"
+            className="max-w-[116px] truncate text-center font-mono text-[10px] text-muted-foreground"
             title={`产品 SKU: ${targetProductSku}`}
           >
             {targetProductSku}
