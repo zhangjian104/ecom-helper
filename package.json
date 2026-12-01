@@ -13,6 +13,10 @@
     "zip": "wxt zip",
     "zip:firefox": "wxt zip -b firefox",
     "compile": "tsc --noEmit",
+    "server:dev": "pnpm --filter xiong-ecom-local-server dev",
+    "server:start": "pnpm --filter xiong-ecom-local-server start",
+    "server:export-mapping": "pnpm --filter xiong-ecom-local-server export:mapping",
+    "server:compile": "pnpm --filter xiong-ecom-local-server compile",
     "postinstall": "wxt prepare"
   },
   "dependencies": {

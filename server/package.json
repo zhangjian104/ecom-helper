@@ -1,0 +1,22 @@
+{
+  "name": "xiong-ecom-local-server",
+  "version": "0.1.0",
+  "description": "熊大电商助手本地 Hono 数据落库服务（写入本地 Excel）",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/index.ts",
+    "start": "node src/index.ts",
+    "export:mapping": "node src/export-sku-mapping.ts",
+    "compile": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.1.11",
+    "exceljs": "^4.4.0",
+    "hono": "^4.13.23"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^5.9.0"
+  }
+}

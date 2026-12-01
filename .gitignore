@@ -3,6 +3,11 @@ node_modules/
 .output/
 .wxt/
 dist/
+server/dist/
+
+# 本地落库 Excel 数据文件（避免业务数据误提交）
+server/data/*.xlsx
+server/data/*.tmp*
 
 # 本地环境与受控浏览器缓存
 .env

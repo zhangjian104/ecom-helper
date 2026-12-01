@@ -1,9 +1,23 @@
+import type {
+  LocalServerHealth,
+  OrderSyncMode,
+  Sync1688State,
+} from '@/shared/contracts/order-sync';
+
 // Content Script / Popup 与 Background 之间的强类型消息通信协议
 
 export interface RuntimeMessageMap {
   OPEN_OR_FOCUS_TAB: {
     request: { url: string; matchSubstring?: string };
     response: { ok: boolean; tabId?: number; error?: string };
+  };
+  SYNC_1688_ORDERS_NOW: {
+    request: { mode?: OrderSyncMode };
+    response: { ok: boolean; state?: Sync1688State; error?: string };
+  };
+  CHECK_LOCAL_SERVER: {
+    request: Record<string, never>;
+    response: LocalServerHealth;
   };
 }
 
@@ -38,9 +52,7 @@ export function registerRuntimeMessageHandlers(handlers: {
       return false;
     }
 
-    const handler = handlers[msg.type] as (
-      p: unknown,
-    ) => Promise<unknown>;
+    const handler = handlers[msg.type] as (p: unknown) => Promise<unknown>;
 
     handler(msg.payload)
       .then((res) => sendResponse(res))

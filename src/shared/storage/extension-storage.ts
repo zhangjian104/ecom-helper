@@ -1,3 +1,5 @@
+import type { Sync1688State } from '@/shared/contracts/order-sync';
+
 // 插件跨上下文共享存储契约（Popup / Content Script / Background 统一调用）
 
 export interface ExtensionSettings {
@@ -7,6 +9,14 @@ export interface ExtensionSettings {
   xiong_sku_hover_enabled: boolean;
   /** 是否屏蔽店小秘订单商品头像 Hover 弹出的原版大图预览 */
   xiong_disable_avatar_zoom: boolean;
+  /** 是否启用 1688 订单定时自动拉取 */
+  xiong_1688_sync_enabled: boolean;
+  /** 1688 订单定时拉取周期（分钟） */
+  xiong_1688_sync_interval_minutes: number;
+  /** 本地 Hono 落库服务地址 */
+  xiong_1688_local_server_url: string;
+  /** 最近一次 1688 订单同步状态快照 */
+  xiong_1688_sync_state: Sync1688State;
 }
 
 export type SettingKey = keyof ExtensionSettings;
@@ -15,6 +25,12 @@ export const DEFAULT_SETTINGS: ExtensionSettings = {
   xiong_floating_enabled: true,
   xiong_sku_hover_enabled: true,
   xiong_disable_avatar_zoom: true,
+  xiong_1688_sync_enabled: true,
+  xiong_1688_sync_interval_minutes: 15,
+  xiong_1688_local_server_url: 'http://127.0.0.1:3789',
+  xiong_1688_sync_state: {
+    status: 'idle',
+  },
 };
 
 /**
@@ -27,7 +43,7 @@ export async function ensureDefaultSettings(): Promise<void> {
 
   for (const key of keys) {
     if (typeof existing[key] === 'undefined') {
-      patch[key] = DEFAULT_SETTINGS[key];
+      (patch as Record<string, unknown>)[key] = DEFAULT_SETTINGS[key];
     }
   }
 

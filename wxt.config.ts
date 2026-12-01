@@ -13,10 +13,12 @@ export default defineConfig({
     short_name: 'XiongEcomHelper',
     description: '__MSG_extDescription__',
     default_locale: 'zh_CN',
-    permissions: ['storage', 'activeTab', 'tabs'],
+    permissions: ['storage', 'activeTab', 'tabs', 'cookies', 'alarms', 'scripting'],
     host_permissions: [
       '*://*.dianxiaomi.com/*',
       '*://*.temu.com/*',
+      '*://*.1688.com/*',
+      'http://127.0.0.1/*',
     ],
     web_accessible_resources: [
       {

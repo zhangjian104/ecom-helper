@@ -1,2 +1,9 @@
+packages:
+  - '.'
+  - 'server'
+
+allowBuilds:
+  esbuild: set this to true or false
+
 minimumReleaseAgeExclude:
   - lucide-react@1.79.0
